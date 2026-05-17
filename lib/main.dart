@@ -50,7 +50,7 @@ class _HomePageState extends State<HomePage> {
     });
 
     try {
-      final uri = Uri.http('localhost:8000', '/ask', {
+      final uri = Uri.https('umean-app.onrender.com', '/ask', {
         'q': selectedQuestion,
         'their': selectedMbti,
         'situation': selectedSituation,
