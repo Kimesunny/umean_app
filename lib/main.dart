@@ -32,7 +32,20 @@ class _HomePageState extends State<HomePage> {
 
   final List<String> situations = ['썸', '연애중', '서운할때', '싸움직전', '재회고민중'];
 
-  final List<String> questions = ['뭐해', '연락할게', '달을보고네생각이났어', '배고프다', '생각좀해볼게'];
+  final List<String> questions = [
+    '뭐해',
+    '연락할게',
+    '달을보고네생각이났어',
+    '배고프다',
+    '생각좀해볼게',
+    '너같은사람처음이야',
+    '내가문제인거같아',
+    '지금은혼자가편해',
+    '너왜애인없어',
+    '나질투안해',
+    '그냥다귀찮아',
+    '넌너무좋은사람이야',
+  ];
 
   String selectedMbti = 'ENTJ';
   String selectedSituation = '썸';
@@ -143,6 +156,11 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
         const SizedBox(height: 12),
+        infoCard('해석', result!['meaning']),
+
+        infoCard('추천 답장', result!['reply']),
+
+        infoCard('피해야 할 답장', result!['avoid']),
 
         infoCard('MBTI 성향', result!['mbtiStyle']),
 
@@ -151,12 +169,6 @@ class _HomePageState extends State<HomePage> {
         infoCard('왜 좋아하냐면', result!['praiseReason']),
 
         infoCard('의외로 싫어하는 칭찬', result!['hatePraise']),
-
-        infoCard('해석', result!['meaning']),
-
-        infoCard('추천 답장', result!['reply']),
-
-        infoCard('피해야 할 답장', result!['avoid']),
       ],
     );
   }
