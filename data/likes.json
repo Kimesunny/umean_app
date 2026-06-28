@@ -1,0 +1,82 @@
+{
+  "INTJ": {
+    "favoritePraise": "생각이 깊다, 판단이 정확하다.",
+    "reason": "자기 통찰과 전략성을 인정받는 걸 좋아함.",
+    "hatePraise": "차갑다"
+  },
+  "INTP": {
+    "favoritePraise": "논리적이다, 관점이 신선하다.",
+    "reason": "생각의 독창성과 분석력을 인정받을 때 만족감이 큼.",
+    "hatePraise": "왜 이렇게 복잡해"
+  },
+  "ENTJ": {
+    "favoritePraise": "똑똑하다, 능력이 남다르다.",
+    "reason": "능력과 판단력을 인정받는 걸 중요하게 느낌.",
+    "hatePraise": "귀엽다만 반복"
+  },
+  "ENTP": {
+    "favoritePraise": "재밌다, 너랑 있으면 시간 가는 줄 모르겠다.",
+    "reason": "대화 센스와 순발력을 인정받을 때 만족감 큼.",
+    "hatePraise": "착하다"
+  },
+  "INFJ": {
+    "favoritePraise": "생각이 깊다.",
+    "reason": "겉이 아니라 통찰과 진심을 알아봐줄 때 만족감 큼.",
+    "hatePraise": "너무 복잡하다"
+  },
+  "INFP": {
+    "favoritePraise": "마음이 따뜻하다, 센스 있다.",
+    "reason": "겉보다 내면을 알아봐주는 말에 약함.",
+    "hatePraise": "예민하다"
+  },
+  "ENFJ": {
+    "favoritePraise": "사람을 잘 챙긴다, 믿음직하다.",
+    "reason": "관계 안에서 자기 역할과 진심을 인정받을 때 좋아함.",
+    "hatePraise": "오지랖"
+  },
+  "ENFP": {
+    "favoritePraise": "너랑 있으면 즐겁다, 매력 있다.",
+    "reason": "자기 에너지와 특별함을 인정받을 때 설렘이 커짐.",
+    "hatePraise": "산만하다"
+  },
+  "ISTJ": {
+    "favoritePraise": "믿음직하다, 책임감 있다.",
+    "reason": "꾸준함과 신뢰를 알아봐주는 말을 좋아함.",
+    "hatePraise": "고지식하다"
+  },
+  "ISFJ": {
+    "favoritePraise": "세심하다, 배려가 깊다.",
+    "reason": "작게 챙긴 마음을 알아봐줄 때 크게 감동함.",
+    "hatePraise": "너무 착해서 재미없다"
+  },
+  "ESTJ": {
+    "favoritePraise": "일 잘한다, 든든하다.",
+    "reason": "실행력과 책임감을 인정받을 때 만족함.",
+    "hatePraise": "꼰대 같다"
+  },
+  "ESFJ": {
+    "favoritePraise": "다정하다, 같이 있으면 편하다.",
+    "reason": "관계 안에서 주는 안정감과 따뜻함을 인정받고 싶어함.",
+    "hatePraise": "너무 신경 써"
+  },
+  "ISTP": {
+    "favoritePraise": "센스 있다, 해결 잘한다.",
+    "reason": "말보다 행동으로 보여준 능력을 알아봐줄 때 좋아함.",
+    "hatePraise": "무심하다"
+  },
+  "ISFP": {
+    "favoritePraise": "편하다, 배려 있다.",
+    "reason": "함께 있을 때 안정감을 준다는 말을 좋아함.",
+    "hatePraise": "답답하다"
+  },
+  "ESTP": {
+    "favoritePraise": "시원시원하다, 매력 있다.",
+    "reason": "행동력과 분위기 장악력을 인정받을 때 좋아함.",
+    "hatePraise": "가볍다"
+  },
+  "ESFP": {
+    "favoritePraise": "분위기 좋게 만든다, 사랑스럽다.",
+    "reason": "자기 존재가 즐거움과 애정으로 받아들여질 때 좋아함.",
+    "hatePraise": "진지하지 않다"
+  }
+}

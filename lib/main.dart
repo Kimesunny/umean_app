@@ -28,7 +28,24 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final List<String> mbtis = ['ENTJ', 'ENTP', 'INFP', 'ISFP', 'INFJ'];
+  final List<String> mbtis = [
+    'INTJ',
+    'INTP',
+    'ENTJ',
+    'ENTP',
+    'INFJ',
+    'INFP',
+    'ENFJ',
+    'ENFP',
+    'ISTJ',
+    'ISFJ',
+    'ESTJ',
+    'ESFJ',
+    'ISTP',
+    'ISFP',
+    'ESTP',
+    'ESFP',
+  ];
 
   final List<String> situations = ['썸', '연애중', '서운할때', '싸움직전', '재회고민중'];
 
@@ -75,10 +92,14 @@ class _HomePageState extends State<HomePage> {
         throw Exception('서버 오류: ${response.statusCode}');
       }
 
-      final data = jsonDecode(utf8.decode(response.bodyBytes));
+      final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+
+      if (decoded is! Map<String, dynamic>) {
+        throw Exception('응답 형식 오류');
+      }
 
       setState(() {
-        result = data;
+        result = decoded;
       });
     } catch (e) {
       setState(() {
@@ -104,11 +125,15 @@ class _HomePageState extends State<HomePage> {
         const SizedBox(height: 6),
         DropdownButtonFormField<String>(
           value: value,
+          isExpanded: true,
           decoration: const InputDecoration(border: OutlineInputBorder()),
           items: items
-              .map((item) => DropdownMenuItem(value: item, child: Text(item)))
+              .map(
+                (item) =>
+                    DropdownMenuItem<String>(value: item, child: Text(item)),
+              )
               .toList(),
-          onChanged: onChanged,
+          onChanged: loading ? null : onChanged,
         ),
       ],
     );
@@ -157,23 +182,23 @@ class _HomePageState extends State<HomePage> {
         ),
         const SizedBox(height: 12),
         infoCard('해석', result!['meaning']),
-
         infoCard('추천 답장', result!['reply']),
-
         infoCard('피해야 할 답장', result!['avoid']),
-
         infoCard('MBTI 성향', result!['mbtiStyle']),
-
         infoCard('이 유형이 좋아하는 칭찬', result!['favoritePraise']),
-
         infoCard('왜 좋아하냐면', result!['praiseReason']),
-
         infoCard('의외로 싫어하는 칭찬', result!['hatePraise']),
       ],
     );
   }
 
   Widget infoCard(String title, dynamic content) {
+    final text = content?.toString().trim();
+
+    if (text == null || text.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
@@ -186,10 +211,7 @@ class _HomePageState extends State<HomePage> {
               style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            Text(
-              content?.toString() ?? '',
-              style: const TextStyle(fontSize: 16, height: 1.4),
-            ),
+            Text(text, style: const TextStyle(fontSize: 16, height: 1.4)),
           ],
         ),
       ),
@@ -219,38 +241,43 @@ class _HomePageState extends State<HomePage> {
                   style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),
+                const SizedBox(height: 8),
+                const Text(
+                  '상대의 MBTI와 상황을 고르면 말의 뉘앙스를 해석해줘.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 15, color: Colors.black54),
+                ),
                 const SizedBox(height: 24),
-
                 dropdownBox(
                   label: '상대 MBTI',
                   value: selectedMbti,
                   items: mbtis,
                   onChanged: (value) {
-                    setState(() => selectedMbti = value!);
+                    if (value == null) return;
+                    setState(() => selectedMbti = value);
                   },
                 ),
                 const SizedBox(height: 16),
-
                 dropdownBox(
                   label: '상황',
                   value: selectedSituation,
                   items: situations,
                   onChanged: (value) {
-                    setState(() => selectedSituation = value!);
+                    if (value == null) return;
+                    setState(() => selectedSituation = value);
                   },
                 ),
                 const SizedBox(height: 16),
-
                 dropdownBox(
                   label: '상대가 한 말',
                   value: selectedQuestion,
                   items: questions,
                   onChanged: (value) {
-                    setState(() => selectedQuestion = value!);
+                    if (value == null) return;
+                    setState(() => selectedQuestion = value);
                   },
                 ),
                 const SizedBox(height: 20),
-
                 FilledButton(
                   onPressed: loading ? null : askApi,
                   child: const Padding(
@@ -258,7 +285,6 @@ class _HomePageState extends State<HomePage> {
                     child: Text('해석하기', style: TextStyle(fontSize: 18)),
                   ),
                 ),
-
                 const SizedBox(height: 28),
                 resultCard(),
               ],
